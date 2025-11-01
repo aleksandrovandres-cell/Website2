@@ -1,0 +1,1556 @@
+/* ===== ОБЩИЕ СТИЛИ ===== */
+/* Сброс стандартных отступов и установка box-sizing для всех элементов */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Белая рамка для всех кнопок */
+button {
+    border: 1px solid white !important;
+}
+
+/* Стили для основного контейнера страницы */
+body {
+    padding: 19px;
+    background-color: #ffffff;
+}
+
+/* ===== ШАПКА САЙТА ===== */
+/* Контейнер шапки с логотипом, телефоном и навигацией */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    padding: 19px 38px;
+    border-radius: 7.6px;
+    box-shadow: 0 1.9px 9.5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    flex-wrap: wrap;
+}
+
+/* Стили для логотипа */
+.logo {
+    margin-right: 57px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+}
+
+/* Изображение логотипа */
+.logo img {
+    height: 100%;
+    display: block;
+}
+
+/* Контейнер для номера телефона */
+.phone-container {
+    display: flex;
+    align-items: center;
+    margin-right: 118.75px;
+}
+
+/* Иконка телефона */
+.phone-icon {
+    margin-right: 14.25px;
+    height: 19px;
+    display: flex;
+    align-items: center;
+}
+
+/* Изображение иконки телефона */
+.phone-icon img {
+    height: 100%;
+    display: block;
+}
+
+/* Номер телефона */
+.phone-number {
+    margin-left: 1.9px;
+    font-size: 12.35px;
+    color: #333;
+}
+
+/* Контейнер для кнопок навигации */
+.nav-buttons {
+    display: flex;
+    gap: 14.25px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Базовая кнопка навигации */
+.nav-button {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #ddd;
+    padding: 9.5px 19px;
+    border-radius: 3.8px;
+    cursor: pointer;
+    font-size: 15.2px;
+    transition: all 0.3s ease;
+    position: relative;
+    white-space: nowrap;
+}
+
+/* Эффект при наведении на кнопку навигации */
+.nav-button:hover {
+    background-color: #f0f0f0;
+}
+
+/* Специальная кнопка для входа в систему */
+.sign-in-button {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #ddd;
+}
+
+/* Кнопка для добавления объявления */
+.submit-listing-button {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    margin-left: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Контейнер для выпадающего меню */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Содержимое выпадающего меню */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 152px;
+    box-shadow: 0px 7.6px 15.2px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 3.8px;
+    top: 100%;
+    left: 0;
+    margin-top: 4.75px;
+    opacity: 0;
+    transform: translateY(-9.5px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Ссылки в выпадающем меню */
+.dropdown-content a {
+    color: black;
+    padding: 11.4px 15.2px;
+    text-decoration: none;
+    display: block;
+    border-bottom: 1px solid #eee;
+}
+
+/* Убираем границу у последней ссылки */
+.dropdown-content a:last-child {
+    border-bottom: none;
+}
+
+/* Эффект при наведении на ссылку в выпадающем меню */
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+/* Класс для отображения выпадающего меню */
+.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Логотип для кнопки входа */
+.sign-in-logo {
+    height: 19px;
+    margin-right: 4.75px;
+    vertical-align: middle;
+}
+
+/* Логотип для кнопки добавления объявления */
+.submit-listing-logo {
+    height: 38px;
+    width: auto;
+    display: block;
+}
+
+/* Контейнер для кнопки входа */
+.sign-in-container {
+    display: flex;
+    align-items: center;
+    margin-left: 4.75px;
+}
+
+/* Контейнер для кнопки добавления объявления */
+.submit-listing-container {
+    display: flex;
+    align-items: center;
+}
+
+/* Стили для уведомления */
+.notification {
+    display: none;
+    position: fixed;
+    top: 19px;
+    right: 19px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 14.25px 23.75px;
+    border-radius: 3.8px;
+    box-shadow: 0 3.8px 7.6px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+/* ===== БЛОК "НАЙДИ СВОЮ МЕЧТУ" ===== */
+/* Основной блок с поиском автомобиля */
+.dream-car-block {
+    background-color: #EEF1FB;
+    min-height: 742px;
+    margin-top: 20px;
+    border-radius: 8px;
+    padding: 80px 40px 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+}
+
+/* Контейнер для текстового контента */
+.dream-car-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    z-index: 2;
+}
+
+/* Заголовок блока */
+.dream-car-title {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Слоган под заголовком */
+.dream-car-slogan {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 40px;
+    text-align: center;
+    max-width: 500px;
+}
+
+/* Контейнер для поисковой формы */
+.search-container {
+    background-color: #ffffff;
+    border-radius: 60px;
+    padding: 10px;
+    width: auto;
+    max-width: 900px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: inline-block;
+    z-index: 2;
+    position: relative;
+}
+
+/* Кнопка фильтра в поисковой форме */
+.filter-button {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #ddd;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    white-space: nowrap;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Эффект при наведении на кнопку фильтра */
+.filter-button:hover {
+    background-color: #f0f0f0;
+}
+
+/* Кнопка поиска */
+.search-button {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+/* Эффект при наведении на кнопку поиска */
+.search-button:hover {
+    background-color: #f0f0f0;
+}
+
+/* Иконка кнопки поиска */
+.search-button img {
+    height: 24px;
+    width: 24px;
+}
+
+/* Контейнер для выпадающего меню фильтров */
+.filter-dropdown {
+    position: relative;
+}
+
+/* Содержимое выпадающего меню фильтров */
+.filter-dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    width: 100%;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 8px;
+    top: 100%;
+    left: 0;
+    margin-top: 5px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Ссылки в выпадающем меню фильтров */
+.filter-dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    border-bottom: 1px solid #eee;
+}
+
+/* Убираем границу у последней ссылки */
+.filter-dropdown-content a:last-child {
+    border-bottom: none;
+}
+
+/* Эффект при наведении на ссылку в меню фильтров */
+.filter-dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+/* Класс для отображения меню фильтров */
+.filter-show {
+    display: block;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Контейнер для изображения автомобиля */
+.car-image-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    z-index: 1;
+}
+
+/* Изображение автомобиля */
+.car-image-container img {
+    max-width: 80%;
+    height: auto;
+}
+
+/* ===== БЛОК "ПРОСМОТР ПО ТИПУ" ===== */
+/* Основной блок с типами автомобилей */
+.browse-type-block {
+    background-color: #ffffff;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 40px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Заголовок блока */
+.browse-type-title {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* Сетка для элементов типов автомобилей */
+.browse-type-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 27px;
+    width: 100%;
+    padding-bottom: 20px;
+    justify-content: center;
+}
+
+/* Элемент типа автомобиля */
+.browse-type-item {
+    flex: 0 0 auto;
+    width: 120.6px;
+    height: 104.4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Эффект при наведении на элемент типа автомобиля */
+.browse-type-item:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+/* Иконка типа автомобиля */
+.browse-type-item img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    margin-bottom: 9px;
+}
+
+/* Текст под иконкой типа автомобиля */
+.browse-type-item span {
+    font-size: 12.6px;
+    color: #333;
+}
+
+/* ===== БЛОК "НАЧАТЬ РАБОТУ" ===== */
+/* Основной блок с предложениями купить/продать авто */
+.get-started-block {
+    background-color: #ffffff;
+    height: 500px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Контейнер для двух блоков (купить/продать) */
+.get-started-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Общий стиль для блоков купить/продать */
+.get-started-item {
+    width: 685px;
+    height: 394px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #1a1a1a;
+    position: relative;
+}
+
+/* Блок для покупки автомобиля */
+.buy-car-block {
+    background-color: #E9F2FF;
+    position: relative;
+}
+
+/* Блок для продажи автомобиля */
+.sell-car-block {
+    background-color: #FFE9F3;
+}
+
+/* Текстовый блок в блоке покупки */
+.custom-text-block {
+    position: absolute;
+    top: 90px;
+    left: 80px;
+    text-align: left;
+    line-height: 1.2;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Отступ для первого элемента в текстовом блоке */
+.custom-text-block div:first-child {
+    margin-bottom: 5px;
+}
+
+/* Дополнительный текстовый блок в блоке покупки */
+.additional-text-block {
+    position: absolute;
+    top: 180px;
+    left: 80px;
+    text-align: left;
+    line-height: 1.4;
+    font-size: 18px;
+    color: #333;
+}
+
+/* Кнопка "Начать" в блоке покупки */
+.get-started-button {
+    position: absolute;
+    top: 250px;
+    left: 80px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Изображение кнопки "Начать" */
+.get-started-button img {
+    height: 50px;
+    transition: transform 0.3s ease;
+}
+
+/* Эффект при наведении на кнопку "Начать" */
+.get-started-button:hover img {
+    transform: scale(1.05);
+}
+
+/* Текстовый блок в блоке продажи */
+.sell-car-text-block {
+    position: absolute;
+    top: 90px;
+    left: 80px;
+    text-align: left;
+    line-height: 1.2;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Отступ для первого элемента в текстовом блоке продажи */
+.sell-car-text-block div:first-child {
+    margin-bottom: 5px;
+}
+
+/* Дополнительный текстовый блок в блоке продажи */
+.sell-additional-text-block {
+    position: absolute;
+    top: 180px;
+    left: 80px;
+    text-align: left;
+    line-height: 1.4;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Кнопка "Начать" в блоке продажи */
+.sell-started-button {
+    position: absolute;
+    top: 250px;
+    left: 80px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Изображение кнопки "Начать" в блоке продажи */
+.sell-started-button img {
+    height: 50px;
+    transition: transform 0.3s ease;
+}
+
+/* Эффект при наведении на кнопку "Начать" в блоке продажи */
+.sell-started-button:hover img {
+    transform: scale(1.05);
+}
+
+/* Изображение электромобиля в блоке покупки */
+.electric-car-image {
+    position: absolute;
+    bottom: 62px;
+    right: 80px;
+    height: 100px;
+    z-index: 1;
+}
+
+/* Изображение электромобиля в блоке продажи */
+.electric-car-image2 {
+    position: absolute;
+    bottom: 62px;
+    right: 80px;
+    height: 100px;
+    z-index: 1;
+}
+
+/* ===== БЛОК "САМЫЕ ПОПУЛЯРНЫЕ АВТО" ===== */
+/* Основной блок с популярными автомобилями */
+.most-searched-block {
+    background-color: #ffffff;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 60px;
+    overflow: hidden;
+}
+
+/* Заголовок блока */
+.most-searched-text {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1a1a1a;
+    text-align: center;
+}
+
+/* Контейнер для кнопок фильтрации */
+.most-searched-buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Кнопка фильтрации категорий */
+.filter-category-button {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #ddd;
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/* Эффект при наведении на кнопку фильтрации */
+.filter-category-button:hover {
+    background-color: #f0f0f0;
+}
+
+/* ===== КАРУСЕЛЬ АВТОМОБИЛЕЙ ===== */
+/* Контейнер для карусели */
+.slider-container {
+    margin-top: 50px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Основной слайдер */
+.slider {
+    position: relative;
+    width: 80%;
+    max-width: 1400px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+/* Контейнер для слайдов */
+.slides {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+/* Отдельный слайд */
+.slide {
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Контейнер для содержимого слайда */
+.slide-content {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    padding: 0 20px;
+    flex-wrap: wrap;
+}
+
+/* Элемент автомобиля в карусели */
+.car-item {
+    width: 229.6px;
+    height: 302.4px;
+    background-color: #050B20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Изображение автомобиля в карусели */
+.car-item img {
+    max-width: 110%;
+    max-height: 110%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 140px;
+}
+
+/* ===== БЛОКИ С ИНФОРМАЦИЕЙ ОБ АВТОМОБИЛЯХ ===== */
+/* Общие стили для блоков с информацией об автомобилях */
+.block-info-1, .block-info-2, .block-info-3, .block-info-4, 
+.block-info-5, .block-info-6, .block-info-7, .block-info-8,
+.block-info-9, .block-info-10, .block-info-11, .block-info-12,
+.block-info-13, .block-info-14, .block-info-15, .block-info-16 {
+    position: absolute;
+    width: 300px;
+    height: 136px;
+    background-color: #050B20;
+    left: 1px;
+    bottom: 1px;
+    z-index: 10;
+    padding: 17px 0 0 15px;
+    color: white;
+    font-size: 11px;
+    line-height: 1.0;
+}
+
+/* Отступ для модели автомобиля в блоке информации */
+.block-info-1 .car-model, .block-info-2 .car-model, .block-info-3 .car-model,
+.block-info-4 .car-model, .block-info-5 .car-model, .block-info-6 .car-model,
+.block-info-7 .car-model, .block-info-8 .car-model,
+.block-info-9 .car-model, .block-info-10 .car-model, .block-info-11 .car-model,
+.block-info-12 .car-model, .block-info-13 .car-model, .block-info-14 .car-model,
+.block-info-15 .car-model, .block-info-16 .car-model {
+    margin-bottom: 10px;
+}
+
+/* Изображения в блоках информации */
+.block-info-1 img, .block-info-2 img, .block-info-3 img, .block-info-4 img,
+.block-info-5 img, .block-info-6 img, .block-info-7 img, .block-info-8 img,
+.block-info-9 img, .block-info-10 img, .block-info-11 img, .block-info-12 img,
+.block-info-13 img, .block-info-14 img, .block-info-15 img, .block-info-16 img {
+    margin-top: 1px;
+    width: 50%;
+    max-width: 280px;
+    height: auto;
+    margin-left: 23px;
+    display: block;
+}
+
+/* Отступ между изображениями в блоках информации */
+.block-info-1 img:first-of-type, .block-info-2 img:first-of-type, 
+.block-info-3 img:first-of-type, .block-info-4 img:first-of-type,
+.block-info-5 img:first-of-type, .block-info-6 img:first-of-type,
+.block-info-7 img:first-of-type, .block-info-8 img:first-of-type,
+.block-info-9 img:first-of-type, .block-info-10 img:first-of-type,
+.block-info-11 img:first-of-type, .block-info-12 img:first-of-type,
+.block-info-13 img:first-of-type, .block-info-14 img:first-of-type,
+.block-info-15 img:first-of-type, .block-info-16 img:first-of-type {
+    margin-bottom: 2px;
+}
+
+/* Контейнер для кнопок управления каруселью */
+.slider-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Кнопки управления каруселью */
+.slider-controls button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Изображения кнопок управления каруселью */
+.slider-controls img {
+    width: 40px;
+    height: 40px;
+}
+
+/* ===== БЛОК "ПОЧЕМУ ВЫБИРАЮТ НАС" ===== */
+/* Основной блок с преимуществами */
+.why-choose-us-block {
+    background-color: #F9FBFC;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* Заголовок блока */
+.why-choose-us-text {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 50px;
+    width: 100%;
+}
+
+/* Таблица с преимуществами */
+.wcu-table {
+    width: 100%;
+    max-width: 1200px;
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+/* Ячейки таблицы преимуществ */
+.wcu-table td {
+    padding: 20px;
+    vertical-align: top;
+    text-align: left;
+    width: 25%;
+}
+
+/* Элемент преимущества */
+.wcu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    height: 100%;
+    text-align: left;
+}
+
+/* Иконка преимущества */
+.wcu-image {
+    height: 80px;
+    margin-bottom: 20px;
+}
+
+/* Заголовок преимущества */
+.wcu-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    text-align: left;
+    width: 100%;
+}
+
+/* Описание преимущества */
+.wcu-description {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.4;
+    text-align: left;
+    width: 100%;
+}
+
+/* ===== БЛОК "ПОСЛЕДНИЕ АВТОМОБИЛИ" ===== */
+/* Основной блок с последними автомобилями */
+.latest-cars-block {
+    background-color: #ffffff;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 60px;
+    overflow: hidden;
+}
+
+/* Заголовок блока */
+.latest-cars-text {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1a1a1a;
+    text-align: center;
+}
+
+/* ===== БЛОК "НУЖНО ВДОХНОВЕНИЕ?" ===== */
+/* Основной блок с кнопками вдохновения */
+.inspiration-block {
+    background-color: #ffffff;
+    height: 155px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Заголовок блока */
+.inspiration-text {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Контейнер для кнопок вдохновения */
+.inspiration-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Кнопка вдохновения */
+.inspiration-button {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #ddd;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/* Эффект при наведении на кнопку вдохновения */
+.inspiration-button:hover {
+    background-color: #f0f0f0;
+}
+
+/* ===== БЛОК "КТО ТАКОЙ BOXCAR" ===== */
+/* Основной блок с информацией о компании */
+.who-is-boxcar {
+    background-color: #405FF2;
+    width: 100%;
+    height: 437px;
+    margin-top: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    padding: 0 3px;
+}
+
+/* Информационный блок в синем блоке */
+.red-info-block {
+    background-color: #405FF2;
+    width: 50%;
+    height: 200px;
+    margin-left: 3px;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+/* Заголовок информационного блока */
+.red-info-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 15px;
+}
+
+/* Текст информационного блока */
+.red-info-text {
+    font-size: 14px;
+    color: white;
+    line-height: 1.4;
+    text-align: left;
+}
+
+/* Изображение в блоке "Кто такой BoxCar" */
+.who-is-boxcar img {
+    max-height: 50%;
+    max-width: 50%;
+    object-fit: contain;
+    margin-right: 3px;
+}
+
+/* ===== БЛОК "НАША КОМАНДА" ===== */
+/* Основной блок с командой */
+.our-team-block {
+    background-color: #ffffff;
+    width: 100%;
+    height: 601px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 60px;
+}
+
+/* Заголовок блока */
+.our-team-title {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1a1a1a;
+    text-align: center;
+    margin-top: 3px;
+    margin-bottom: 40px;
+}
+
+/* Контейнер для изображений команды */
+.our-team-images {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+
+/* Изображение члена команды */
+.our-team-image {
+    width: 200px;
+    height: auto;
+}
+
+/* ===== БЛОК "ПОСЛЕДНИЕ ЗАПИСИ БЛОГА" ===== */
+/* Основной блок с последними записями блога */
+.latest-blog-posts-block {
+    background-color: #ffffff;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 2px;
+}
+
+/* Заголовок блока */
+.latest-blog-posts-title {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1a1a1a;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Изображение блока блога */
+.latest-blog-posts-image {
+    margin-top: 10px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== БЛОК "ИССЛЕДУЙТЕ НАШИ ПРЕМИУМ БРЕНДЫ" ===== */
+/* Основной блок с премиум брендами */
+.explore-premium-brands-block {
+    background-color: #ffffff;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+/* Контейнер для содержимого блока брендов */
+.explore-premium-brands-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Информационный блок в разделе брендов */
+.explore-premium-brands-info {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 40px;
+    margin-right: 2px;
+    max-width: 50%;
+    text-align: left;
+}
+
+/* Заголовок информационного блока брендов */
+.explore-premium-brands-info h3 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+/* Текст информационного блока брендов */
+.explore-premium-brands-info p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+/* Кнопка в блоке брендов */
+.explore-premium-brands-info button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Изображение кнопки в блоке брендов */
+.explore-premium-brands-info button img {
+    height: 50px;
+    transition: transform 0.3s ease;
+}
+
+/* Эффект при наведении на кнопку в блоке брендов */
+.explore-premium-brands-info button:hover img {
+    transform: scale(1.05);
+}
+
+/* Логотип брендов */
+.explore-premium-brands-logo {
+    margin-left: 2px;
+    max-width: 50%;
+    height: auto;
+}
+
+/* ===== БЛОК "ПРИСОЕДИНЯЙТЕСЬ К CARHUT" ===== */
+/* Основной блок с подпиской на рассылку */
+.join-carhut-block {
+    width: 567px;
+    height: 162px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Заголовок блока подписки */
+.join-carhut-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+/* Подзаголовок блока подписки */
+.join-carhut-subtitle {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Форма для ввода email */
+.email-form {
+    display: flex;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Поле ввода email */
+.email-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px 0 0 5px;
+    font-size: 14px;
+}
+
+/* Кнопка подписки */
+.sign-up-button {
+   background: none;
+   border: 1px solid #ddd;
+   border-left: none;
+   border-radius: 0 5px 5px 0;
+   padding: 10px 15px;
+   cursor: pointer;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+/* Изображение кнопки подписки */
+.sign-up-button img {
+    height: 20px;
+}
+
+/* ===== БЛОК "CHECK LIST" ===== */
+/* Таблица в блоке Check List */
+.check-list-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* Заголовки таблицы Check List */
+.check-list-table th {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+    border-bottom: 2px solid #ddd;
+}
+
+/* Ячейки таблицы Check List */
+.check-list-table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Убираем границу у последней строки таблицы */
+.check-list-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Кнопки в таблице Check List */
+.check-list-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #ffffff;
+    color: #000000;
+    text-decoration: none;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Эффект при наведении на кнопки в таблице */
+.check-list-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* Контейнер для социальных иконок в таблице */
+.check-list-social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+/* Кнопки социальных сетей в таблице */
+.check-list-social-btn {
+    padding: 5px 10px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* Эффект при наведении на кнопки социальных сетей */
+.check-list-social-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* Основной блок Check List */
+.check-list-block {
+    background-color: #ffffff;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ===== ПОДВАЛ САЙТА ===== */
+/* Основной блок подвала */
+.footer-block {
+    background-color: #ffffff;
+    width: 100%;
+    height: 100px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: relative;
+}
+
+/* Текст авторских прав в подвале */
+.footer-copyright {
+    position: absolute;
+    left: 261px;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: #333;
+}
+
+/* Контейнер для кнопок в подвале */
+.footer-buttons {
+    position: absolute;
+    right: 261px;
+    transform: translateX(50%);
+    display: flex;
+    gap: 20px;
+}
+
+/* Кнопки в подвале */
+.footer-button {
+    background: none;
+    border: none;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Эффект при наведении на кнопки в подвале */
+.footer-button:hover {
+    text-decoration: underline;
+}
+
+/* Кнопка с иконкой в подвале */
+.footer-icon-button {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Изображение кнопки в подвале */
+.footer-icon-button img {
+    height: 30px;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    .dream-car-block {
+        padding: 60px 20px 30px;
+        min-height: auto;
+    }
+    
+    .dream-car-title {
+        font-size: 36px;
+    }
+    
+    .dream-car-slogan {
+        font-size: 16px;
+    }
+    
+    .search-container {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .car-image-container img {
+        max-width: 90%;
+    }
+}
+
+
+
+/* Стили для блока Tab */
+.services-tab-block {
+    background-color: #ffffff;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 60px 20px;
+}
+
+.services-tab-title {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Настройка вкладок */
+.nav-tabs {
+    border-bottom: 2px solid #e9ecef;
+    margin-bottom: 30px;
+}
+
+.nav-tabs .nav-link {
+    color: #6c757d;
+    border: none;
+    padding: 12px 24px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 8px 8px 0 0;
+    margin: 0 5px;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #405FF2;
+    background-color: rgba(64, 95, 242, 0.05);
+    border: none;
+}
+
+.nav-tabs .nav-link.active {
+    color: #405FF2;
+    background-color: rgba(64, 95, 242, 0.1);
+    border: none;
+    border-bottom: 3px solid #405FF2;
+    font-weight: 600;
+}
+
+/* Содержимое вкладок */
+.tab-content {
+    padding: 20px 0;
+}
+
+.tab-pane {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .services-tab-title {
+        font-size: 36px;
+    }
+    
+    .nav-tabs .nav-link {
+        padding: 10px 15px;
+        font-size: 14px;
+        margin: 0 2px;
+    }
+}
+
+
+
+/* Стили для аккордеона */
+.accordion-button {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-weight: 500;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(0,0,0,.125);
+    transition: all 0.3s ease;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #405FF2;
+    color: white;
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(64, 95, 242, 0.25);
+    border-color: #405FF2;
+}
+
+.accordion-item {
+    border: 1px solid rgba(0,0,0,.125);
+    margin-bottom: 10px;
+    border-radius: 8px !important;
+    overflow: hidden;
+}
+
+.accordion-body {
+    background-color: #fff;
+    padding: 1.5rem 1.25rem;
+    line-height: 1.6;
+}
+
+.accordion-body ol, .accordion-body ul {
+    padding-left: 1.5rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.accordion-body li {
+    margin-bottom: 0.5rem;
+}
+
+
+
+
+
+
+.submit-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #28a745;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    display: none;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

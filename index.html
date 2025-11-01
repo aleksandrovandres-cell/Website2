@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автомобильный маркетплейс</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* Минимальные кастомные стили */
+        .dream-car-block {
+            background-color: #EEF1FB;
+            min-height: 742px;
+            margin-top: 20px;
+            border-radius: 8px;
+            padding: 80px 40px 40px;
+        }
+        
+        .get-started-item {
+            height: 394px;
+            border-radius: 8px;
+        }
+        
+        .buy-car-block {
+            background-color: #E9F2FF;
+        }
+        
+        .sell-car-block {
+            background-color: #FFE9F3;
+        }
+        
+        .who-is-boxcar {
+            background-color: #405FF2;
+            border-radius: 8px;
+        }
+        
+        .car-item {
+            background-color: #050B20;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 302px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .block-info {
+            position: absolute;
+            width: 100%;
+            height: 136px;
+            background-color: #050B20;
+            bottom: 0;
+            left: 0;
+            z-index: 10;
+            padding: 17px 0 0 15px;
+            color: white;
+            font-size: 11px;
+        }
+        
+        .custom-navbar {
+            padding: 19px 38px;
+            border-radius: 7.6px;
+            box-shadow: 0 1.9px 9.5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-container {
+            background-color: #ffffff;
+            border-radius: 60px;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .browse-type-item {
+            width: 120px;
+            height: 104px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .browse-type-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .browse-type-item img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            margin-bottom: 9px;
+        }
+        
+        .inspiration-button {
+            white-space: nowrap;
+        }
+        
+        .check-list-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px 12px;
+            margin-bottom: 5px;
+            background-color: #ffffff;
+            color: #000000;
+            transition: background-color 0.3s;
+        }
+        
+        .check-list-btn:hover {
+            background-color: #f0f0f0;
+        }
+        
+        /* Стили для уведомления */
+        .submit-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dream-car-block {
+                padding: 60px 20px 30px;
+                min-height: auto;
+            }
+            
+            .carousel-item .row > div {
+                margin-bottom: 20px;
+            }
+            
+            .submit-notification {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Уведомление об отправке формы -->
+    <div class="submit-notification" id="submitNotification">
+        <strong>The form has been Submitted</strong>
+    </div>
+
+    <!-- ШАПКА САЙТА -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white custom-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="logo black.svg" alt="Logo" height="38">
+            </a>
+            
+            <div class="d-flex align-items-center me-3 d-none d-lg-flex">
+                <i class="bi bi-telephone me-2"></i>
+                <span class="navbar-text">+75 123 456 789</span>
+            </div>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown">
+                            Home
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Hi</a></li>
+                            <li><a class="dropdown-item" href="#">How</a></li>
+                            <li><a class="dropdown-item" href="#">are</a></li>
+                            <li><a class="dropdown-item" href="#">you</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="listingsDropdown" role="button" data-bs-toggle="dropdown">
+                            Listings
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Hi</a></li>
+                            <li><a class="dropdown-item" href="#">How</a></li>
+                            <li><a class="dropdown-item" href="#">are</a></li>
+                            <li><a class="dropdown-item" href="#">you</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="blogsDropdown" role="button" data-bs-toggle="dropdown">
+                            Blogs
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Hi</a></li>
+                            <li><a class="dropdown-item" href="#">How</a></li>
+                            <li><a class="dropdown-item" href="#">are</a></li>
+                            <li><a class="dropdown-item" href="#">you</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button" data-bs-toggle="dropdown">
+                            Pages
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Hi</a></li>
+                            <li><a class="dropdown-item" href="#">How</a></li>
+                            <li><a class="dropdown-item" href="#">are</a></li>
+                            <li><a class="dropdown-item" href="#">you</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">About</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-secondary me-2" data-bs-toggle="modal" data-bs-target="#signInModal">
+                        <i class="bi bi-person me-1"></i> Sign in
+                    </button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#submitListingModal">
+                        Submit Listing
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- БЛОК "НАЙДИ СВОЮ МЕЧТУ" -->
+    <div class="dream-car-block mt-3">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-12">
+                    <p class="text-muted mb-2">Find cars for sale and for rent near you</p>
+                    <h1 class="display-4 fw-bold mb-4">Find Your Dream Car</h1>
+                    
+                    <div class="search-container mx-auto">
+                        <form class="row g-2 align-items-center justify-content-center">
+                            <div class="col-md-auto">
+                                <div class="dropdown">
+                                    <button class="btn btn-light dropdown-toggle rounded-pill" type="button" data-bs-toggle="dropdown">
+                                        Uses Cars
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Sedan</a></li>
+                                        <li><a class="dropdown-item" href="#">Suv</a></li>
+                                        <li><a class="dropdown-item" href="#">Hatchback</a></li>
+                                        <li><a class="dropdown-item" href="#">Coupe</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-auto">
+                                <div class="dropdown">
+                                    <button class="btn btn-light dropdown-toggle rounded-pill" type="button" data-bs-toggle="dropdown">
+                                        Any Makes
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Toyota</a></li>
+                                        <li><a class="dropdown-item" href="#">Honda</a></li>
+                                        <li><a class="dropdown-item" href="#">Ford</a></li>
+                                        <li><a class="dropdown-item" href="#">BMW</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-auto">
+                                <div class="dropdown">
+                                    <button class="btn btn-light dropdown-toggle rounded-pill" type="button" data-bs-toggle="dropdown">
+                                        Any Models
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Model S</a></li>
+                                        <li><a class="dropdown-item" href="#">Civic</a></li>
+                                        <li><a class="dropdown-item" href="#">Camry</a></li>
+                                        <li><a class="dropdown-item" href="#">Mustang</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-auto">
+                                <div class="dropdown">
+                                    <button class="btn btn-light dropdown-toggle rounded-pill" type="button" data-bs-toggle="dropdown">
+                                        All Prices
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Under $10,000</a></li>
+                                        <li><a class="dropdown-item" href="#">$10,000 - $20,000</a></li>
+                                        <li><a class="dropdown-item" href="#">$20,000 - $30,000</a></li>
+                                        <li><a class="dropdown-item" href="#">Over $30,000</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-auto">
+                                <button class="btn btn-light rounded-circle" type="submit">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center mt-5">
+                <div class="col-12 text-center">
+                    <img src="Find Your Dream Car Car.svg" alt="Dream Car" class="img-fluid" style="max-width: 80%;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "ПРОСМОТР ПО ТИПУ" -->
+    <div class="container mt-4 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row justify-content-center">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-4 fw-bold">Browse Your Type</h2>
+            </div>
+            
+            <div class="col-12">
+                <div class="row g-3 justify-content-center">
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                        <div class="browse-type-item">
+                            <img src="Suv.svg" alt="Suv">
+                            <span>Suv</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                        <div class="browse-type-item">
+                            <img src="Sedan.svg" alt="Sedan">
+                            <span>Sedan</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                        <div class="browse-type-item">
+                            <img src="Hatchback.svg" alt="Hatchback">
+                            <span>Hatchback</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                        <div class="browse-type-item">
+                            <img src="Coupe.svg" alt="Coupe">
+                            <span>Coupe</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                        <div class="browse-type-item">
+                            <img src="Hybrid.svg" alt="Hybrid">
+                            <span>Hybrid</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                        <div class="browse-type-item">
+                            <img src="Convertible.svg" alt="Convertible">
+                            <span>Convertible</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                        <div class="browse-type-item">
+                            <img src="Van.svg" alt="Van">
+                            <span>Van</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                        <div class="browse-type-item">
+                            <img src="Truck.svg" alt="Truck">
+                            <span>Truck</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                        <div class="browse-type-item">
+                            <img src="Electric.svg" alt="Electric">
+                            <span>Electric</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "НАЧАТЬ РАБОТУ" -->
+    <div class="container mt-4 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="get-started-item buy-car-block position-relative p-4">
+                    <div class="position-absolute top-0 start-0 m-4">
+                        <h3 class="fw-bold">Are You Looking<br>For a Car ?</h3>
+                        <p class="mt-3">We are committed to providing our customers with<br>exceptional service.</p>
+                        <button class="btn btn-link p-0 mt-3" data-bs-toggle="modal" data-bs-target="#getStartedModal">
+                            <img src="Get Started One.svg" alt="Get Started" height="50">
+                        </button>
+                    </div>
+                    <div class="position-absolute bottom-0 end-0 m-4">
+                        <img src="electric-car.svg" alt="Electric Car" height="100">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="get-started-item sell-car-block position-relative p-4">
+                    <div class="position-absolute top-0 start-0 m-4">
+                        <h3 class="fw-bold">Do You Want to<br>Sell a Car ?</h3>
+                        <p class="mt-3">We are committed to providing our customers with<br>exceptional service.</p>
+                        <button class="btn btn-link p-0 mt-3" data-bs-toggle="modal" data-bs-target="#sellCarModal">
+                            <img src="Get Started Two.svg" alt="Get Started" height="50">
+                        </button>
+                    </div>
+                    <div class="position-absolute bottom-0 end-0 m-4">
+                        <img src="electric-car2.svg fill.svg" alt="Electric Car" height="100">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "САМЫЕ ПОПУЛЯРНЫЕ АВТО" -->
+    <div class="container mt-4 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row justify-content-center">
+            <div class="col-12 text-center mb-4">
+                <h2 class="display-4 fw-bold">The Most Searched Cars</h2>
+            </div>
+            
+            <div class="col-12 text-center mb-4">
+                <div class="btn-group flex-wrap" role="group">
+                    <button type="button" class="btn btn-outline-secondary">In Stock</button>
+                    <button type="button" class="btn btn-outline-secondary">Sedan</button>
+                    <button type="button" class="btn btn-outline-secondary">Suv</button>
+                    <button type="button" class="btn btn-outline-secondary">Convertible</button>
+                </div>
+            </div>
+            
+            <div class="col-12">
+                <div id="mostSearchedCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 1.png" alt="Mill Car 1" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>Ford Transit – 2021</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Ford Transit" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Ford Transit Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 2.png" alt="Mill Car 2" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>New GLC – 2023</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Toyota Camry" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Toyota Camry Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 3.png" alt="Mill Car 3" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>Audi A6 3.5 – New</div>
+                                            <div>3.5 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Honda Civic" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Honda Civic Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 4.png" alt="Mill Car 4" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>Corolla Altis – 2023</div>
+                                            <div>x3.5 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="BMW X5" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="BMW X5 Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="carousel-item">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 5.png" alt="Mill Car 5" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>Ford Transit – 2021</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Mercedes C-Class" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Mercedes C-Class Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 6.png" alt="Mill Car 6" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>New GLC – 2023</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Audi A4" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Audi A4 Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 7.png" alt="Mill Car 7" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>Audi A6 3.5 – New</div>
+                                            <div>3.5 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Lexus RX" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Lexus RX Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 8.png" alt="Mill Car 8" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>FCorolla Altis – 2023</div>
+                                            <div>3.5 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Ford Mustang" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Ford Mustang Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="carousel-control-prev" type="button" data-bs-target="#mostSearchedCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#mostSearchedCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "ПОЧЕМУ ВЫБИРАЮТ НАС" -->
+    <div class="container mt-4 bg-light rounded shadow-sm p-4 p-md-5">
+        <div class="row justify-content-center">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-4 fw-bold">Why Choose Us?</h2>
+            </div>
+            
+            <div class="col-12">
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="text-center text-md-start">
+                            <img src="WCU1.svg" alt="Special Financing Offers" class="mb-3" height="80">
+                            <h5 class="fw-bold">Special Financing Offers</h5>
+                            <p>Our stress-free finance department that can find financial solutions to save you money.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="text-center text-md-start">
+                            <img src="WCU2.svg" alt="Trusted Car Dealership" class="mb-3" height="80">
+                            <h5 class="fw-bold">Trusted Car Dealership</h5>
+                            <p>Our stress-free finance department that can find financial solutions to save you money.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="text-center text-md-start">
+                            <img src="WCU3.svg" alt="Transparent Pricing" class="mb-3" height="80">
+                            <h5 class="fw-bold">Transparent Pricing</h5>
+                            <p>Our stress-free finance department that can find financial solutions to save you money.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="text-center text-md-start">
+                            <img src="WCU4.svg" alt="Expert Car Service" class="mb-3" height="80">
+                            <h5 class="fw-bold">Expert Car Service</h5>
+                            <p>Our stress-free finance department that can find financial solutions to save you money.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "TAB" -->
+    <div class="container mt-4 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row justify-content-center">
+            <div class="col-12 text-center mb-4">
+                <h2 class="display-4 fw-bold">Explore Our Services</h2>
+            </div>
+            
+            <div class="col-12">
+                <!-- Навигация по вкладкам -->
+                <ul class="nav nav-tabs justify-content-center mb-4" id="servicesTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="buy-tab" data-bs-toggle="tab" data-bs-target="#buy-tab-pane" type="button" role="tab" aria-controls="buy-tab-pane" aria-selected="true">
+                            <i class="bi bi-car-front me-2"></i>Buy a Car
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="sell-tab" data-bs-toggle="tab" data-bs-target="#sell-tab-pane" type="button" role="tab" aria-controls="sell-tab-pane" aria-selected="false">
+                            <i class="bi bi-cash-coin me-2"></i>Sell a Car
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="finance-tab" data-bs-toggle="tab" data-bs-target="#finance-tab-pane" type="button" role="tab" aria-controls="finance-tab-pane" aria-selected="false">
+                            <i class="bi bi-graph-up me-2"></i>Financing
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="service-tab" data-bs-toggle="tab" data-bs-target="#service-tab-pane" type="button" role="tab" aria-controls="service-tab-pane" aria-selected="false">
+                            <i class="bi bi-tools me-2"></i>Service & Repair
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Содержимое вкладок -->
+                <div class="tab-content" id="servicesTabContent">
+                    <!-- Вкладка "Купить авто" -->
+                    <div class="tab-pane fade show active" id="buy-tab-pane" role="tabpanel" aria-labelledby="buy-tab" tabindex="0">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold mb-3">Find Your Perfect Car</h3>
+                                <p class="mb-4">Browse our extensive inventory of new and used vehicles. With detailed descriptions, high-quality photos, and transparent pricing, you can find the perfect car that fits your needs and budget.</p>
+                                <ul class="list-unstyled mb-4">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Wide selection of vehicles</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Transparent pricing & history reports</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Test drive availability</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Financing options available</li>
+                                </ul>
+                                <button class="btn btn-primary">Browse Inventory</button>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <img src="Buy a Car.png" alt="Buy a Car" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Вкладка "Продать авто" -->
+                    <div class="tab-pane fade" id="sell-tab-pane" role="tabpanel" aria-labelledby="sell-tab" tabindex="0">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold mb-3">Sell Your Car Easily</h3>
+                                <p class="mb-4">Get the best value for your vehicle with our hassle-free selling process. We provide free valuation, professional photography, and marketing to reach thousands of potential buyers.</p>
+                                <ul class="list-unstyled mb-4">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Free valuation & inspection</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Professional photography</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Nationwide marketing</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Secure payment process</li>
+                                </ul>
+                                <button class="btn btn-primary">Get Free Valuation</button>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <img src="Sell a Car.jpg" alt="Sell a Car" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Вкладка "Финансирование" -->
+                    <div class="tab-pane fade" id="finance-tab-pane" role="tabpanel" aria-labelledby="finance-tab" tabindex="0">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold mb-3">Flexible Financing Options</h3>
+                                <p class="mb-4">Our financing experts work with multiple lenders to find the best rates and terms for your situation. Whether you have excellent credit or are rebuilding, we have options for you.</p>
+                                <ul class="list-unstyled mb-4">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Competitive interest rates</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Fast approval process</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Flexible payment terms</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>All credit situations considered</li>
+                                </ul>
+                                <button class="btn btn-primary">Apply for Financing</button>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <img src="Money.jpg" alt="Financing" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Вкладка "Сервис и ремонт" -->
+                    <div class="tab-pane fade" id="service-tab-pane" role="tabpanel" aria-labelledby="service-tab" tabindex="0">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold mb-3">Professional Service & Repair</h3>
+                                <p class="mb-4">Keep your vehicle running smoothly with our certified technicians. We offer maintenance services, repairs, and diagnostics for all makes and models using genuine parts.</p>
+                                <ul class="list-unstyled mb-4">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Certified technicians</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Genuine parts & accessories</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Comprehensive diagnostics</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Warranty on all repairs</li>
+                                </ul>
+                                <button class="btn btn-primary">Schedule Service</button>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <img src="pikaso_texttoimage_What-is-the-best-used-car-inspection-center-in-She.jpeg" alt="Service & Repair" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "ПОСЛЕДНИЕ АВТОМОБИЛИ" -->
+    <div class="container mt-4 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row justify-content-center">
+            <div class="col-12 text-center mb-4">
+                <h2 class="display-4 fw-bold">Latest Cars</h2>
+            </div>
+            
+            <div class="col-12">
+                <div id="latestCarsCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 9.png" alt="Mill Car 9" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>TT-Cross – 2023</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Tesla Model S" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Tesla Model S Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 10.png" alt="Mill Car 10" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>C-Class – 2023</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Porsche 911" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Porsche 911 Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 11.png" alt="Mill Car 11" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>Ford Transit – 2021</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Jeep Wrangler" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Jeep Wrangler Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 12.png" alt="Mill Car 12" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>New GLC – 2023</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Chevrolet Corvette" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Chevrolet Corvette Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="carousel-item">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 13.png" alt="Mill Car 13" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>TT-Cross – 2023</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Land Rover Defender" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Land Rover Defender Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 14.png" alt="Mill Car 14" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>C-Class – 2023</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Volvo XC90" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Volvo XC90 Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 15.png" alt="Mill Car 15" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>Ford Transit – 2021</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Nissan GT-R" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Nissan GT-R Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="car-item">
+                                        <img src="mill car 16.png" alt="Mill Car 16" class="img-fluid">
+                                        <div class="block-info">
+                                            <div>New GLC – 2023</div>
+                                            <div>4.0 D5 PowerPulse Momentum 5dr AWD…</div>
+                                            <div class="mt-2">
+                                                <img src="Ford Transit - 2021 Block Info 1 (2500 Disel Manual).svg" alt="Hyundai Tucson" class="img-fluid">
+                                            </div>
+                                            <div class="mt-1">
+                                                <img src="Ford Transit - 2021 Block Info 1 ($22,000 View Detals).svg" alt="Hyundai Tucson Price" class="img-fluid">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="carousel-control-prev" type="button" data-bs-target="#latestCarsCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#latestCarsCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "НУЖНО ВДОХНОВЕНИЕ?" -->
+    <div class="container mt-4 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row justify-content-center text-center">
+            <div class="col-12 mb-4">
+                <h2 class="display-4 fw-bold">Need Some Inspiration?</h2>
+            </div>
+            
+            <div class="col-12">
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <button class="btn btn-outline-secondary inspiration-button">Automatics Cars</button>
+                    <button class="btn btn-outline-secondary inspiration-button">Suvs</button>
+                    <button class="btn btn-outline-secondary inspiration-button">Electrics Cars</button>
+                    <button class="btn btn-outline-secondary inspiration-button">New in Stock</button>
+                    <button class="btn btn-outline-secondary inspiration-button">Petrol</button>
+                    <button class="btn btn-outline-secondary inspiration-button">Diesel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "КТО ТАКОЙ BOXCAR" -->
+    <div class="container mt-4 who-is-boxcar p-4 p-md-5">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-white">
+                <h3 class="fw-bold mb-3">Who is BoxCar</h3>
+                <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es</p>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="Great-Great-Great.svg" alt="Great Great Great" class="img-fluid">
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "НАША КОМАНДА" -->
+    <div class="container mt-4 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row justify-content-center text-center">
+            <div class="col-12 mb-5">
+                <h2 class="display-4 fw-bold">Our Team</h2>
+            </div>
+            
+            <div class="col-12">
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-4 col-sm-6 text-center">
+                        <img src="Courtney Henry.svg" alt="Courtney Henry" class="img-fluid">
+                    </div>
+                    <div class="col-md-4 col-sm-6 text-center">
+                        <img src="Jerome Bell.svg" alt="Jerome Bell" class="img-fluid">
+                    </div>
+                    <div class="col-md-4 col-sm-6 text-center">
+                        <img src="Jeromem Bell.svg" alt="Jeromem Bell" class="img-fluid">
+                    </div>
+                    <div class="col-md-4 col-sm-6 text-center">
+                        <img src="Arlene McCoy.svg" alt="Arlene McCoy" class="img-fluid">
+                    </div>
+                    <div class="col-md-4 col-sm-6 text-center">
+                        <img src="Jenny Wilson.svg" alt="Jenny Wilson" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "ПОСЛЕДНИЕ ЗАПИСИ БЛОГА" -->
+    <div class="container mt-4 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row justify-content-center text-center">
+            <div class="col-12 mb-4">
+                <h2 class="display-4 fw-bold">Latest Blog Posts</h2>
+            </div>
+            
+            <div class="col-12">
+                <img src="Latest Blog Posts.svg" alt="Latest Blog Posts" class="img-fluid">
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "ИССЛЕДУЙТЕ НАШИ ПРЕМИУМ БРЕНДЫ" -->
+    <div class="container mt-4 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <div class="bg-light p-4 rounded">
+                    <h3 class="fw-bold mb-3">Explore Our Premium Brands</h3>
+                    <p class="mb-4">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id es</p>
+                    <button class="btn btn-link p-0" data-bs-toggle="modal" data-bs-target="#premiumBrandsModal">
+                        <img src="EOPBButton.svg" alt="Explore Our Premium Brands">
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="logo-brand.svg" alt="Premium Brands" class="img-fluid">
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "ПРИСОЕДИНЯЙТЕСЬ К CARHUT" -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="bg-white rounded shadow-sm p-4 text-center">
+                    <h3 class="fw-bold mb-2">Join CarHut</h3>
+                    <p class="text-muted mb-3">Receive pricing updates, shopping tips & more!</p>
+                    
+                    <form class="needs-validation" novalidate>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email address" required>
+                            <button class="btn btn-outline-secondary" type="submit">
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                            <div class="invalid-feedback">
+                                Please provide a valid email.
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Аккордеон с часто задаваемыми вопросами -->
+    <div class="container mt-5 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row justify-content-center">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-4 fw-bold">FAQ</h2>
+                <p class="text-muted">Find answers to popular questions about buying and selling cars</p>
+            </div>
+            
+            <div class="col-12 col-lg-10">
+                <div class="accordion" id="faqAccordion">
+                    <!-- Вопрос 1 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                What is the process of buying a car through your marketplace?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                The process of buying a car through our marketplace is simple and transparent:
+                                <ol>
+                                    <li>Find the right car using our search</li>
+                                    <li>Contact the seller through the platform</li>
+                                    <li>Arrange a car inspection</li>
+                                    <li>Sign a purchase and sale agreement</li>
+                                    <li>Fill out the necessary documents</li>
+                                    <li>Get the keys to your new car!</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Вопрос 2 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                What documents are needed to sell a car?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                To sell a car, you will need:
+                                <ul>
+                                    <li>Vehicle passport (PTC)</li>
+                                    <li>Vehicle Registration Certificate (CTC)</li>
+                                    <li>Seller's passport</li>
+                                    <li>Power of attorney (if the seller is not the owner)</li>
+                                    <li>Diagnostic card (if required)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Вопрос 3 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Предоставляете ли вы гарантию на автомобили?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We provide various warranty options depending on the type of vehicle.:
+                                <ul>
+                                    <li><strong>New cars:</strong> Full factory warranty from the manufacturer</li>
+                                    <li><strong>Used cars:</strong> The possibility of purchasing an extended warranty</li>
+                                    <li><strong>Proven cars:</strong> 6 months warranty on key components and assemblies</li>
+                                </ul>
+                                For more information about the warranty conditions for a specific car, please contact our manager.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Вопрос 4 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                How do I check cars before selling them?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                All cars undergo a multi-level inspection, which includes:
+                                <ul>
+                                    <li>Checking the car's history (accidents, bailouts, restrictions)</li>
+                                    <li>Technical condition diagnostics</li>
+                                    <li>Checking the body for hidden damage</li>
+                                    <li>Test drive to evaluate driving performance</li>
+                                    <li>Checking electronic systems and equipment</li>
+                                    <li>Assessment of the interior and exterior condition</li>
+                                </ul>
+                                Each checked car receives a corresponding certificate.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Вопрос 5 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                Is it possible to exchange an old car for a new one?
+                            </button>
+                        </h2>
+                        <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, we provide a trade-in service (exchange of an old car for a new one). The process includes:
+                                <ol>
+                                    <li>Evaluation of your current car by our specialist</li>
+                                    <li>Choosing a new car from our catalog</li>
+                                    <li>Determining the difference in cost</li>
+                                    <li>Registration of all necessary documents</li>
+                                    <li>Transferring an old car and getting a new one</li>
+                                </ol>
+                                You can also use the recycling program if your car meets the program conditions.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Поиск по аккордеону (дополнительно) -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <div class="input-group mb-4">
+                    <span class="input-group-text bg-light border-end-0">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" id="faqSearch" class="form-control border-start-0" placeholder="Поиск по часто задаваемым вопросам...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК "CHECK LIST" -->
+    <div class="container mt-4 bg-white rounded shadow-sm p-4 p-md-5">
+        <div class="row">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-borderless">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Quick Links</th>
+                                <th>Our Brands</th>
+                                <th>Vehicles Type</th>
+                                <th>Sale Hours</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><button class="check-list-btn">About Us</button></td>
+                                <td><button class="check-list-btn">Get in Touch</button></td>
+                                <td><button class="check-list-btn">Toyota</button></td>
+                                <td><button class="check-list-btn">Sedan</button></td>
+                                <td><button class="check-list-btn">Monday – Friday: 09:00AM – 08:00 PM</button></td>
+                            </tr>
+                            <tr>
+                                <td><button class="check-list-btn">Blog</button></td>
+                                <td><button class="check-list-btn">Help center</button></td>
+                                <td><button class="check-list-btn">Porsche</button></td>
+                                <td><button class="check-list-btn">Hatchback</button></td>
+                                <td><button class="check-list-btn">Saturday: 09:00AM – 07:00PM</button></td>
+                            </tr>
+                            <tr>
+                                <td><button class="check-list-btn">Services</button></td>
+                                <td><button class="check-list-btn">Live chat</button></td>
+                                <td><button class="check-list-btn">Audi</button></td>
+                                <td><button class="check-list-btn">SUV</button></td>
+                                <td><button class="check-list-btn">Sunday: Closed</button></td>
+                            </tr>
+                            <tr>
+                                <td><button class="check-list-btn">FAQs</button></td>
+                                <td><button class="check-list-btn">How it works</button></td>
+                                <td><button class="check-list-btn">BMW</button></td>
+                                <td><button class="check-list-btn">Hybrid</button></td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline-secondary btn-sm">f</button>
+                                        <button class="btn btn-outline-secondary btn-sm">@</button>
+                                        <button class="btn btn-outline-secondary btn-sm">in</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><button class="check-list-btn">Terms</button></td>
+                                <td></td>
+                                <td><button class="check-list-btn">Ford</button></td>
+                                <td><button class="check-list-btn">Electric</button></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><button class="check-list-btn">Contact Us</button></td>
+                                <td></td>
+                                <td><button class="check-list-btn">Nissan</button></td>
+                                <td><button class="check-list-btn">Coupe</button></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td><button class="check-list-btn">Peugeot</button></td>
+                                <td><button class="check-list-btn">Truck</button></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td><button class="check-list-btn">Volkswagen</button></td>
+                                <td><button class="check-list-btn">Convertible</button></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДВАЛ САЙТА -->
+    <footer class="container mt-4 bg-white rounded shadow-sm p-4">
+        <div class="row align-items-center">
+            <div class="col-md-4 text-center text-md-start">
+                <span class="text-muted">© 2025 exemple.com. All rights reserved.</span>
+            </div>
+            <div class="col-md-4 text-center">
+                <button class="btn btn-link text-decoration-none text-dark">Terms & Conditions</button>
+                <button class="btn btn-link text-decoration-none text-dark">Privacy Notice</button>
+            </div>
+            <div class="col-md-4 text-center text-md-end">
+                <button class="btn btn-link">
+                    <i class="bi bi-arrow-up-circle fs-4"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНЫЕ ОКНА -->
+    <!-- Модальное окно About -->
+    <div class="modal fade" id="aboutModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">About Us</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Information about our company...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Contact -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Contact Us</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Contact information...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Sign In -->
+    <div class="modal fade" id="signInModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sign In</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signInForm">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Submit Listing -->
+    <div class="modal fade" id="submitListingModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Submit Listing</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="needs-validation" novalidate>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="carMake" class="form-label">Car Make</label>
+                                <input type="text" class="form-control" id="carMake" required>
+                                <div class="invalid-feedback">
+                                    Please provide a car make.
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="carModel" class="form-label">Car Model</label>
+                                <input type="text" class="form-control" id="carModel" required>
+                                <div class="invalid-feedback">
+                                    Please provide a car model.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="carDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="carDescription" rows="3" required></textarea>
+                            <div class="invalid-feedback">
+                                Please provide a description.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="carPrice" class="form-label">Price</label>
+                            <input type="number" class="form-control" id="carPrice" required>
+                            <div class="invalid-feedback">
+                                Please provide a price.
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Аккордеон для раздела "Why Choose Us" -->
+    <div class="container mt-4 d-none">
+        <div class="accordion" id="whyChooseUsAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        Special Financing Offers
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#whyChooseUsAccordion">
+                    <div class="accordion-body">
+                        Our stress-free finance department that can find financial solutions to save you money.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                        Trusted Car Dealership
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#whyChooseUsAccordion">
+                    <div class="accordion-body">
+                        Our stress-free finance department that can find financial solutions to save you money.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Табы для раздела автомобилей -->
+    <div class="container mt-4 d-none">
+        <ul class="nav nav-tabs" id="carTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="popular-tab" data-bs-toggle="tab" data-bs-target="#popular" type="button">Popular</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="latest-tab" data-bs-toggle="tab" data-bs-target="#latest" type="button">Latest</button>
+            </li>
+        </ul>
+        <div class="tab-content" id="carTabsContent">
+            <div class="tab-pane fade show active" id="popular">
+                <!-- Контент для популярных автомобилей -->
+            </div>
+            <div class="tab-pane fade" id="latest">
+                <!-- Контент для последних автомобилей -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Валидация формы
+        (function () {
+            'use strict'
+            
+            var forms = document.querySelectorAll('.needs-validation')
+            
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+        
+        // Инициализация всплывающих подсказок (дополнительный компонент)
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+        
+        // Функция для показа уведомления при отправке формы
+        function showSubmitNotification() {
+            const notification = document.getElementById('submitNotification');
+            
+            // Показываем уведомление
+            notification.style.display = 'block';
+            
+            // Автоматически скрываем через 5 секунд
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Обработчик для формы входа
+        document.addEventListener('DOMContentLoaded', function() {
+            const signInForm = document.getElementById('signInForm');
+            
+            if (signInForm) {
+                signInForm.addEventListener('submit', function(event) {
+                    // Предотвращаем реальную отправку формы (для демонстрации)
+                    event.preventDefault();
+                    
+                    // Проверяем валидность формы
+                    if (this.checkValidity()) {
+                        // Показываем уведомление
+                        showSubmitNotification();
+                        
+                        // Закрываем модальное окно через 2 секунды
+                        setTimeout(() => {
+                            const modal = bootstrap.Modal.getInstance(document.getElementById('signInModal'));
+                            modal.hide();
+                            
+                            // Очищаем форму
+                            this.reset();
+                            this.classList.remove('was-validated');
+                        }, 2000);
+                    } else {
+                        // Если форма не валидна, показываем стандартную валидацию Bootstrap
+                        this.classList.add('was-validated');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
